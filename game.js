@@ -83,7 +83,16 @@ function paint(g,p,ctx=canvas.getContext('2d')){
  y+=step*(body.length-1)+69+gap
  caption.forEach((s,i)=>line(s,y+i*43,36,'#266481',true))
  line(signature,y+43*(caption.length-1)+50+.6*gap,36,'#234e70')
- // Reserved until publication: QR [190,1150,160,160], URL [375,1150,435,160].
+ if(printing){
+  ctx.fillStyle='white';ctx.fillRect(190,1150,160,160)
+  ctx.fillStyle='#102f46'
+  qrRows.forEach((row,j)=>[...row].forEach((bit,i)=>{
+   if(bit==='1')ctx.fillRect(212+i*4,1172+j*4,4,4)
+  }))
+  ctx.font='38px Georgia, serif'
+  ctx.fillText('kovalencia.github.io',595,1220)
+  ctx.fillText('/lukomorye/',595,1267)
+ }
 }
 
 function vessels(){
@@ -234,12 +243,22 @@ $('share').onclick=async()=>{
  if(current!==result)return
  const files=[new File([blob],'lukomorye.png',{type:'image/png'})]
  if(navigator.canShare?.({files})){
- await navigator.share({files,title:book.project,text:book.subtitle});return
+ await navigator.share({files,title:book.project,text:book.subtitle+' '+gameURL});return
  }
  }catch(e){if(e.name==='AbortError')return}
  if(current===result){
  download()
- $('notice').textContent='Началось скачивание PNG. Его можно прикрепить к сообщению вручную. Ссылка появится после публикации.'
+ $('notice').textContent='Прикрепите скачанную открытку к сообщению. '
+ const link=document.createElement('a')
+ link.href=gameURL;link.textContent=gameURL
+ link.style.overflowWrap='anywhere'
+ const copy=document.createElement('button')
+ copy.textContent='Скопировать ссылку'
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(gameURL);copy.textContent='Ссылка скопирована'}
+  catch{window.getSelection().selectAllChildren(link);copy.textContent='Скопируйте выделенную ссылку'}
+ }
+ $('notice').append(link,copy)
  }
 }
 vessels()
@@ -250,3 +269,5 @@ vessels()
 
 
 
+const gameURL='https://kovalencia.github.io/lukomorye/'
+const qrRows=['11111110110000000010001111111', '10000010000010000000001000001', '10111010101101001111001011101', '10111010011111101110101011101', '10111010010101100100001011101', '10000010101100101010101000001', '11111110101010101010101111111', '00000000001100111010000000000', '10100011010110101000100100101', '11001000110101011001101100011', '11100011010000010011000011101', '10010001100100101001100001000', '01110110101001101011101100001', '11101100110111011101101100011', '00010010110100010001101100001', '10111101110111011001110100000', '10001011110101001000101000001', '01001100011100011101001100111', '11100011010011110111000001001', '00100100111000110010001110000', '11101111001001101001111111010', '00000000100101111100100011101', '11111110110000010000101010001', '10000010011111001011100010011', '10111010011001010011111111001', '10111010011101011101010011101', '10111010110100111001010010011', '10000010001011101010100111000', '11111110111001101000100101001']

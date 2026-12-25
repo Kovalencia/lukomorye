@@ -1,10 +1,23 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тайна Лукоморья • 2027</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Тайна Лукоморья · Химические предсказания на 2027 год">
+<meta property="og:description" content="Пройди с котом Кислым сквозь портал, выбери сосуд и открой своё новогоднее послание.">
+<meta property="og:url" content="https://kovalencia.github.io/lukomorye/">
+<meta property="og:image" content="https://kovalencia.github.io/lukomorye/poster.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1536">
+<meta property="og:image:alt" content="Золотое предсказание в зимней колбе — Тайна Лукоморья">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kovalencia.github.io/lukomorye/poster.png">
+<link rel="preload" as="image" href="forest.webp">
 <link rel="stylesheet" href="style.css">
 <main>
-<section id="home">
-<div class="scene" aria-hidden="true"><div id="oak"></div><div class="path"></div><div class="land"></div><div id="gate"></div></div>
+<section id="home" class="forest" style="visibility:hidden">
+<div class="scene" aria-hidden="true"><div class="land"></div><div id="gate"></div></div>
 <header><small>Авторский проект „Страшно полезная химия“</small><h1>Тайна Лукоморья</h1>Химические предсказания на 2027 год</header>
 <div class="intro"><img src="kisly.webp" alt="Кот учёный Кислый"><div><p><strong>Я кот-учёный Кислый.</strong> В канун Нового года в Лукоморье открывается тайная тропа. Пойдешь со мной?</p><button id="enter">Войти в портал　✧</button></div></div>
 </section>
@@ -14,7 +27,7 @@
 <p>Подумай о том, чего ждешь от нового года. Выбери сосуд, который привлечет твое внимание, и зеркало откроет тебе послание.</p>
 <div id="grid"></div></div></div></div>
 <div id="actions" hidden><button id="save">Сохранить открытку</button>
-<button id="share">Поделиться</button>
+<button id="share">Поделиться игрой</button>
 <div id="notice" role="status"></div>
 <details><summary>Читать крупнее</summary><p id="reading"></p></details>
 <button id="again">Попробовать снова</button>
@@ -22,6 +35,6 @@
 <div><a href="https://t.me/+jiLAsBgHJmMxNWQy" target="_blank" rel="noopener noreferrer">ТГ</a><a href="https://vk.com/id532537833" target="_blank" rel="noopener noreferrer">ВК</a><a href="https://kovalencia.github.io/" target="_blank" rel="noopener noreferrer">Сайт</a></div></footer>
 </div>
 </section></main>
-<script src="data.js"></script><script src="portal.js"></script><script src="game.js"></script></html>
+<script src="data.js"></script><script src="portal.js"></script><script src="game.js?v=share2"></script></html>
 
 

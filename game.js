@@ -8,21 +8,17 @@ function asset(name,done){
  img.onload=()=>done(img)
  img.src=''+name+'.webp'
 }
-asset('forest',img=>{
- $('home').classList.add('forest')
- $('oak').hidden=document.querySelector('.path').hidden=true
- document.querySelector('.land').style.backgroundImage='url('+img.src+')'
+const forest=new Image()
+forest.src='forest.webp'
+document.querySelector('.land').style.backgroundImage='url('+forest.src+')'
+Promise.allSettled([forest.decode(),document.querySelector('.intro img').decode()]).then(()=>{
+ $('home').style.visibility='visible'
 })
 asset('vessels',img=>{atlas=img;vessels()})
 if(window.frameData){
  const img=new Image()
  img.onload=()=>{frame=img;if(state==='choose')paint()}
  img.src=window.frameData
-}
-for(let a=-76;a<=82;a+=22){
- const arm=document.createElement('i')
- arm.style.transform='rotate('+a+'deg)'
- $('oak').append(arm)
 }
 startPortal()
 const chemicalLabel=g=>'Химический образ — '+g.phenomenon.toLowerCase()
@@ -239,16 +235,12 @@ $('again').onclick=reset
 $('share').onclick=async()=>{
  const current=result
  try{
- const blob=await new Promise(resolve=>postcard.toBlob(resolve))
- if(current!==result)return
- const files=[new File([blob],'lukomorye.png',{type:'image/png'})]
- if(navigator.canShare?.({files})){
- await navigator.share({files,title:book.project,text:book.subtitle+' '+gameURL});return
+ if(navigator.share){
+ await navigator.share({title:book.project,text:'Загляни в Лукоморье и получи своё предсказание на 2027 год!',url:gameURL});return
  }
  }catch(e){if(e.name==='AbortError')return}
  if(current===result){
- download()
- $('notice').textContent='Прикрепите скачанную открытку к сообщению. '
+ $('notice').textContent='Отправьте другу ссылку на игру. '
  const link=document.createElement('a')
  link.href=gameURL;link.textContent=gameURL
  link.style.overflowWrap='anywhere'

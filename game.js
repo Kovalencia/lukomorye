@@ -121,8 +121,7 @@ function reset(){
  state='choose';result=null;document.getElementById('author').hidden=true
  $('home').hidden=$('actions').hidden=true
  $('choice').hidden=$('world').hidden=false
- $('notice').textContent='';$('reading').textContent=''
- document.querySelector('details').open=false
+ $('notice').textContent=''
  canvas.setAttribute('aria-label','Зеркало в инее')
  paint()
  for(const b of $('grid').children)b.className=''
@@ -225,8 +224,7 @@ function choose(g,b){
 function finish(g,p){
  paint(g,p);paint(g,p,printCtx);result=p;state='result'
  $('choice').hidden=true;$('actions').hidden=$('author').hidden=false
- $('reading').textContent=[p.title,p.text,chemicalLabel(g),signature].join('\n\n')
- canvas.setAttribute('aria-label',$('reading').textContent)
+ canvas.setAttribute('aria-label',[p.title,p.text,chemicalLabel(g),signature].join('\n\n'))
  $('save').focus({preventScroll:true});scrollTo(0,0)
 }
 
